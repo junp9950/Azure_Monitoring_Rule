@@ -1,0 +1,37 @@
+param targetResourceRegion string
+param location string = 'global'
+param actionGroupId string = ''
+param alertScopeId string = resourceGroup().id
+
+resource alert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
+  name: '[LinuxVM]VM_Total_Availability'
+  location: location
+  properties: {
+    description: 'VmAvailability < 1 (FATAL)'
+    severity: 0
+    enabled: true
+    scopes: [ alertScopeId ]
+    targetResourceType: 'Microsoft.Compute/virtualMachines'
+    targetResourceRegion: targetResourceRegion
+    evaluationFrequency: 'PT1M'
+    windowSize: 'PT1M'
+    criteria: {
+      'odata.type': 'Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria'
+      allOf: [
+        {
+          name: 'Metric1'
+          criterionType: 'StaticThresholdCriterion'
+          skipMetricValidation: true
+          metricNamespace: 'Microsoft.Compute/virtualMachines'
+          metricName: 'VmAvailabilityMetric'
+          operator: 'LessThan'
+          threshold: 1
+          timeAggregation: 'Average'
+        }
+      ]
+    }
+    actions: empty(actionGroupId) ? [] : [ { actionGroupId: actionGroupId, webHookProperties: {} } ]
+  }
+}
+
+

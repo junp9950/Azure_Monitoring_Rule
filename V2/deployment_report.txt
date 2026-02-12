@@ -1,0 +1,125 @@
+Monitoring V2 배포 리포트
+생성시각: 2026-02-12 16:13:12
+리소스그룹: rg-mon-v2-test
+
+== 최신 배포 정보 ==
+이름: v2-test-20260212160605
+상태: Succeeded
+시간: 02/12/2026 16:08:57
+
+== 배포 이력 (과거 -> 최신) ==
+- v2-test-20260212154513 | 상태: Failed | 시간: 02/12/2026 16:01:34
+- firewall-m2 | 상태: Failed | 시간: 02/12/2026 16:05:29
+- v2-test-20260212160235 | 상태: Failed | 시간: 02/12/2026 16:05:42
+- deploy-action-group | 상태: Succeeded | 시간: 02/12/2026 16:06:17
+- deploy-redis | 상태: Succeeded | 시간: 02/12/2026 16:06:18
+- deploy-network | 상태: Succeeded | 시간: 02/12/2026 16:06:18
+- deploy-appgw | 상태: Succeeded | 시간: 02/12/2026 16:06:23
+- deploy-mon-infra | 상태: Succeeded | 시간: 02/12/2026 16:06:38
+- deploy-vm-linux | 상태: Succeeded | 시간: 02/12/2026 16:06:44
+- deploy-vm-windows | 상태: Succeeded | 시간: 02/12/2026 16:06:45
+- deploy-vmss | 상태: Succeeded | 시간: 02/12/2026 16:06:47
+- deploy-aks | 상태: Succeeded | 시간: 02/12/2026 16:08:28
+- deploy-firewall | 상태: Succeeded | 시간: 02/12/2026 16:08:29
+- deploy-db | 상태: Succeeded | 시간: 02/12/2026 16:08:35
+- windowsvm-l6 | 상태: Succeeded | 시간: 02/12/2026 16:08:44
+- windowsvm-m1 | 상태: Succeeded | 시간: 02/12/2026 16:08:44
+- windowsvm-l5 | 상태: Succeeded | 시간: 02/12/2026 16:08:45
+- windowsvm-m2 | 상태: Succeeded | 시간: 02/12/2026 16:08:45
+- linuxvm-l5 | 상태: Succeeded | 시간: 02/12/2026 16:08:45
+- linuxvm-l6 | 상태: Succeeded | 시간: 02/12/2026 16:08:46
+- windowsvm-m3 | 상태: Succeeded | 시간: 02/12/2026 16:08:46
+- windowsvm-m4 | 상태: Succeeded | 시간: 02/12/2026 16:08:46
+- redis-m3 | 상태: Succeeded | 시간: 02/12/2026 16:08:46
+- db-m2 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- redis-m2 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- db-m1 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- appgateway-m1 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- linuxvm-m2 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- vmss-l5 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- vmss-l6 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- redis-m1 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- firewall-m1 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- appgateway-m2 | 상태: Succeeded | 시간: 02/12/2026 16:08:47
+- deploy-firewall-alerts | 상태: Succeeded | 시간: 02/12/2026 16:08:48
+- deploy-redis-alerts | 상태: Succeeded | 시간: 02/12/2026 16:08:48
+- linuxvm-m7 | 상태: Succeeded | 시간: 02/12/2026 16:08:49
+- vmss-m1 | 상태: Succeeded | 시간: 02/12/2026 16:08:49
+- aksnode-m2 | 상태: Succeeded | 시간: 02/12/2026 16:08:49
+- linuxvm-m4 | 상태: Succeeded | 시간: 02/12/2026 16:08:49
+- db-m3 | 상태: Succeeded | 시간: 02/12/2026 16:08:49
+- deploy-appgateway-alerts | 상태: Succeeded | 시간: 02/12/2026 16:08:49
+- linuxvm-m3 | 상태: Succeeded | 시간: 02/12/2026 16:08:50
+- deploy-windowsvm-alerts | 상태: Succeeded | 시간: 02/12/2026 16:08:50
+- vmss-m2 | 상태: Succeeded | 시간: 02/12/2026 16:08:50
+- deploy-db-alerts | 상태: Succeeded | 시간: 02/12/2026 16:08:50
+- linuxvm-m1 | 상태: Succeeded | 시간: 02/12/2026 16:08:51
+- vmss-m4 | 상태: Succeeded | 시간: 02/12/2026 16:08:51
+- vmss-m3 | 상태: Succeeded | 시간: 02/12/2026 16:08:51
+- deploy-linuxvm-alerts | 상태: Succeeded | 시간: 02/12/2026 16:08:51
+- aksnode-m3 | 상태: Succeeded | 시간: 02/12/2026 16:08:52
+- aksnode-m1 | 상태: Succeeded | 시간: 02/12/2026 16:08:52
+- deploy-aksnode-alerts | 상태: Succeeded | 시간: 02/12/2026 16:08:54
+- deploy-vmss-alerts | 상태: Succeeded | 시간: 02/12/2026 16:08:54
+- deploy-v2-alerts | 상태: Succeeded | 시간: 02/12/2026 16:08:55
+- v2-test-20260212160605 | 상태: Succeeded | 시간: 02/12/2026 16:08:57
+
+== 실패 배포 ==
+- 배포명: v2-test-20260212154513
+  * 리소스: deploy-v2-alerts
+    요약: 하위 리소스 중 하나 이상 배포 실패로 상위 배포가 실패했습니다.
+    원문: At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/arm-deployment-operations for usage details.
+- 배포명: firewall-m2
+  * 리소스: [Firewall]FW_LatencyProbe
+    요약: 지정한 메트릭 이름을 Azure가 찾지 못해 실패했습니다.
+    원문: Couldn't find a metric named LatencyProbe. Make sure the name is correct. Activity ID: f0196f7b-9f5c-407f-ab86-c969d4d043f6.
+- 배포명: v2-test-20260212160235
+  * 리소스: deploy-v2-alerts
+    요약: 하위 리소스 중 하나 이상 배포 실패로 상위 배포가 실패했습니다.
+    원문: At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/arm-deployment-operations for usage details.
+
+== 알림 리소스 현황 ==
+- Metric Alerts 개수: 25
+- Log Alerts(scheduledQueryRules) 개수: 6
+
+== Metric Alerts 목록 ==
+- [AKSNode]AKS_Node_Disk_90
+- [DB]DB_Memory_90
+- [Redis]Redis_CPU_90
+- [Redis]Redis_CacheMiss_80
+- [VMSS]VMSS_MEM_90
+- [AKSNode]AKS_Node_CPU_90
+- [AKSNode]AKS_Node_Memory_90
+- [AppGateway]AppGW_UnhealthyHost
+- [WindowsVM]VM_Total_CPU_MAX_95
+- [DB]DB_Storage_90
+- [Redis]Redis_Memory_90
+- [LinuxVM]VM_Total_MEM_AVG_95
+- [WindowsVM]VM_Total_MEM_AVG_95
+- [Firewall]FW_HealthState
+- [AppGateway]AppGW_FailedRequests
+- [LinuxVM]VM_Total_CPU_MAX_90
+- [DB]DB_CPU_90
+- [VMSS]VMSS_CPU_95
+- [LinuxVM]VM_Total_MEM_AVG_90
+- [WindowsVM]VM_Total_MEM_AVG_90
+- [VMSS]VMSS_MEM_95
+- [LinuxVM]VM_Total_Availability
+- [LinuxVM]VM_Total_CPU_MAX_95
+- [WindowsVM]VM_Total_CPU_MAX_90
+- [VMSS]VMSS_CPU_90
+
+== Log Alerts 목록 ==
+- [LinuxVM]VM_Total_Disk_Usage_90
+- [LinuxVM]VM_Total_Disk_Usage_95
+- [WindowsVM]Disk_Usage_90
+- [VMSS]VMSS_Disk_90
+- [VMSS]VMSS_Disk_95
+- [WindowsVM]Disk_Usage_95
+
+== 코드 대비 미배포 Metric Alerts ==
+검증시각: 2026-02-12 16:25:25
+코드 정의 개수: 27
+실배포 개수: 26
+미배포 개수: 1
+- [ExpressRoute]ER_BGP_Availability (main_test_infra.bicep에서 deployExpressRoute=false라 미배포)

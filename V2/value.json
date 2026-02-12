@@ -1,0 +1,110 @@
+{
+  "LinuxVM": {
+    "CPU": [
+      {"name":"VM_Total_CPU_MAX_95","severity":"FATAL","metric":"Percentage CPU","aggregation":"Max","operator":">=","threshold":95,"frequency":"5m","source":"Metric"},
+      {"name":"VM_Total_CPU_MAX_90","severity":"CRITICAL","metric":"Percentage CPU","aggregation":"Max","operator":">=","threshold":90,"frequency":"5m","source":"Metric"}
+    ],
+    "Memory": [
+      {"name":"VM_Total_MEM_AVG_95","severity":"FATAL","metric":"Available Memory Percentage","aggregation":"Average","operator":"<=","threshold":5,"frequency":"5m","source":"Metric"},
+      {"name":"VM_Total_MEM_AVG_90","severity":"CRITICAL","metric":"Available Memory Percentage","aggregation":"Average","operator":"<=","threshold":10,"frequency":"5m","source":"Metric"}
+    ],
+    "Disk": [
+      {"name":"VM_Total_Disk_Usage_95","severity":"FATAL","metric":"UsedDisk","aggregation":"Max","operator":">","threshold":95,"frequency":"5m","source":"LogAnalytics"},
+      {"name":"VM_Total_Disk_Usage_90","severity":"CRITICAL","metric":"UsedDisk","aggregation":"Max","operator":">","threshold":90,"frequency":"5m","source":"LogAnalytics"}
+    ],
+    "Availability": [
+      {"name":"VM_Total_Availability","severity":"FATAL","metric":"VmAvailability","aggregation":"Average","operator":"<","threshold":1,"frequency":"1m","source":"Metric"}
+    ]
+  },
+
+  "WindowsVM": {
+    "CPU": [
+      {"name":"VM_Total_CPU_MAX_95","severity":"FATAL","metric":"Percentage CPU","aggregation":"Max","operator":">=","threshold":95,"frequency":"5m","source":"Metric"},
+      {"name":"VM_Total_CPU_MAX_90","severity":"CRITICAL","metric":"Percentage CPU","aggregation":"Max","operator":">=","threshold":90,"frequency":"5m","source":"Metric"}
+    ],
+    "Memory": [
+      {"name":"VM_Total_MEM_AVG_95","severity":"FATAL","metric":"Available Memory Percentage","aggregation":"Average","operator":"<=","threshold":5,"frequency":"5m","source":"Metric"},
+      {"name":"VM_Total_MEM_AVG_90","severity":"CRITICAL","metric":"Available Memory Percentage","aggregation":"Average","operator":"<=","threshold":10,"frequency":"5m","source":"Metric"}
+    ],
+    "Disk": [
+      {"name":"Disk_Usage_95","severity":"FATAL","metric":"UsedDisk","aggregation":"Max","operator":">","threshold":95,"frequency":"5m","source":"LogAnalytics"},
+      {"name":"Disk_Usage_90","severity":"CRITICAL","metric":"UsedDisk","aggregation":"Max","operator":">","threshold":90,"frequency":"5m","source":"LogAnalytics"}
+    ]
+  },
+
+  "VMSS": {
+    "CPU":[
+      {"name":"VMSS_CPU_95","severity":"FATAL","metric":"Percentage CPU","aggregation":"Max","operator":">=","threshold":95,"frequency":"5m","source":"Metric"},
+      {"name":"VMSS_CPU_90","severity":"CRITICAL","metric":"Percentage CPU","aggregation":"Max","operator":">=","threshold":90,"frequency":"5m","source":"Metric"}
+    ],
+    "Memory":[
+      {"name":"VMSS_MEM_95","severity":"FATAL","metric":"Available Memory Percentage","aggregation":"Average","operator":"<=","threshold":5,"frequency":"5m","source":"Metric"},
+      {"name":"VMSS_MEM_90","severity":"CRITICAL","metric":"Available Memory Percentage","aggregation":"Average","operator":"<=","threshold":10,"frequency":"5m","source":"Metric"}
+    ],
+    "Disk":[
+      {"name":"VMSS_Disk_95","severity":"FATAL","metric":"UsedDisk","aggregation":"Max","operator":">","threshold":95,"frequency":"5m","source":"LogAnalytics"},
+      {"name":"VMSS_Disk_90","severity":"CRITICAL","metric":"UsedDisk","aggregation":"Max","operator":">","threshold":90,"frequency":"5m","source":"LogAnalytics"}
+    ]
+  },
+
+  "AKSNode": {
+    "CPU":[
+      {"name":"AKS_Node_CPU_90","severity":"FATAL","metric":"node_cpu_usage_percentage","aggregation":"Average","operator":">","threshold":90,"frequency":"5m","source":"Metric"}
+    ],
+    "Memory":[
+      {"name":"AKS_Node_Memory_90","severity":"FATAL","metric":"node_memory_working_set_percentage","aggregation":"Average","operator":">","threshold":90,"frequency":"5m","source":"Metric"}
+    ],
+    "Disk":[
+      {"name":"AKS_Node_Disk_90","severity":"FATAL","metric":"node_disk_usage_percentage","aggregation":"Average","operator":">","threshold":90,"frequency":"5m","source":"Metric"}
+    ]
+  },
+
+  "DB": {
+    "CPU":[
+      {"name":"DB_CPU_90","severity":"CRITICAL","metric":"cpu_percent","aggregation":"Average","operator":">","threshold":90,"frequency":"5m","source":"Metric"}
+    ],
+    "Memory":[
+      {"name":"DB_Memory_90","severity":"CRITICAL","metric":"memory_percent","aggregation":"Average","operator":">","threshold":90,"frequency":"5m","source":"Metric"}
+    ],
+    "Storage":[
+      {"name":"DB_Storage_90","severity":"CRITICAL","metric":"storage_percent","aggregation":"Average","operator":">","threshold":90,"frequency":"5m","source":"Metric"}
+    ]
+  },
+
+  "Redis":{
+    "CPU":[
+      {"name":"Redis_CPU_90","severity":"CRITICAL","metric":"CPU","aggregation":"Average","operator":">","threshold":90,"frequency":"5m","source":"Metric"}
+    ],
+    "Memory":[
+      {"name":"Redis_Memory_90","severity":"CRITICAL","metric":"Memory","aggregation":"Average","operator":">","threshold":90,"frequency":"5m","source":"Metric"}
+    ],
+    "MissRate":[
+      {"name":"Redis_CacheMiss_80","severity":"WARNING","metric":"CacheMissRate","aggregation":"Average","operator":">","threshold":80,"frequency":"5m","source":"Metric"}
+    ]
+  },
+
+  "AppGateway":{
+    "UnhealthyHost":[
+      {"name":"AppGW_UnhealthyHost","severity":"CRITICAL","metric":"UnhealthyHostCount","aggregation":"Average","operator":">","threshold":0,"frequency":"5m","source":"Metric"}
+    ],
+    "FailedRequests":[
+      {"name":"AppGW_FailedRequests","severity":"CRITICAL","metric":"FailedRequests","aggregation":"Total","operator":">","threshold":10,"frequency":"5m","source":"Metric"}
+    ]
+  },
+
+  "Firewall":{
+    "Health":[
+      {"name":"FW_HealthState","severity":"CRITICAL","metric":"FirewallHealthState","aggregation":"Average","operator":"<","threshold":100,"frequency":"5m","source":"Metric"}
+    ],
+    "Latency":[
+      {"name":"FW_LatencyProbe","severity":"CRITICAL","metric":"LatencyProbe","aggregation":"Average","operator":">","threshold":10,"frequency":"5m","source":"Metric"}
+    ]
+  },
+
+  "ExpressRoute":{
+    "BGPAvailability":[
+      {"name":"ER_BGP_Availability","severity":"CRITICAL","metric":"BgpAvailability","aggregation":"Average","operator":"<=","threshold":80,"frequency":"3m","source":"Metric"}
+    ]
+  }
+}
+

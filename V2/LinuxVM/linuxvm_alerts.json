@@ -1,0 +1,671 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.38.33.27573",
+      "templateHash": "4184506172299292149"
+    }
+  },
+  "parameters": {
+    "targetRegion": {
+      "type": "string"
+    },
+    "logAnalyticsWorkspaceId": {
+      "type": "string",
+      "defaultValue": ""
+    },
+    "actionGroupId": {
+      "type": "string",
+      "defaultValue": ""
+    },
+    "alertScopeId": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().id]"
+    }
+  },
+  "variables": {
+    "useLog": "[not(empty(parameters('logAnalyticsWorkspaceId')))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "linuxvm-m1",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "targetResourceRegion": {
+            "value": "[parameters('targetRegion')]"
+          },
+          "actionGroupId": {
+            "value": "[parameters('actionGroupId')]"
+          },
+          "alertScopeId": {
+            "value": "[parameters('alertScopeId')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.38.33.27573",
+              "templateHash": "410693613892423859"
+            }
+          },
+          "parameters": {
+            "targetResourceRegion": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string",
+              "defaultValue": "global"
+            },
+            "actionGroupId": {
+              "type": "string",
+              "defaultValue": ""
+            },
+            "alertScopeId": {
+              "type": "string",
+              "defaultValue": "[resourceGroup().id]"
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Insights/metricAlerts",
+              "apiVersion": "2018-03-01",
+              "name": "[LinuxVM]VM_Total_CPU_MAX_95",
+              "location": "[parameters('location')]",
+              "properties": {
+                "description": "Percentage CPU >= 95 (FATAL)",
+                "severity": 0,
+                "enabled": true,
+                "scopes": [
+                  "[parameters('alertScopeId')]"
+                ],
+                "targetResourceType": "Microsoft.Compute/virtualMachines",
+                "targetResourceRegion": "[parameters('targetResourceRegion')]",
+                "evaluationFrequency": "PT5M",
+                "windowSize": "PT5M",
+                "criteria": {
+                  "odata.type": "Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria",
+                  "allOf": [
+                    {
+                      "name": "Metric1",
+                      "criterionType": "StaticThresholdCriterion",
+                      "skipMetricValidation": true,
+                      "metricNamespace": "Microsoft.Compute/virtualMachines",
+                      "metricName": "Percentage CPU",
+                      "operator": "GreaterThanOrEqual",
+                      "threshold": 95,
+                      "timeAggregation": "Maximum"
+                    }
+                  ]
+                },
+                "actions": "[if(empty(parameters('actionGroupId')), createArray(), createArray(createObject('actionGroupId', parameters('actionGroupId'), 'webHookProperties', createObject())))]"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "linuxvm-m2",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "targetResourceRegion": {
+            "value": "[parameters('targetRegion')]"
+          },
+          "actionGroupId": {
+            "value": "[parameters('actionGroupId')]"
+          },
+          "alertScopeId": {
+            "value": "[parameters('alertScopeId')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.38.33.27573",
+              "templateHash": "12870112731842001278"
+            }
+          },
+          "parameters": {
+            "targetResourceRegion": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string",
+              "defaultValue": "global"
+            },
+            "actionGroupId": {
+              "type": "string",
+              "defaultValue": ""
+            },
+            "alertScopeId": {
+              "type": "string",
+              "defaultValue": "[resourceGroup().id]"
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Insights/metricAlerts",
+              "apiVersion": "2018-03-01",
+              "name": "[LinuxVM]VM_Total_CPU_MAX_90",
+              "location": "[parameters('location')]",
+              "properties": {
+                "description": "Percentage CPU >= 90 (CRITICAL)",
+                "severity": 1,
+                "enabled": true,
+                "scopes": [
+                  "[parameters('alertScopeId')]"
+                ],
+                "targetResourceType": "Microsoft.Compute/virtualMachines",
+                "targetResourceRegion": "[parameters('targetResourceRegion')]",
+                "evaluationFrequency": "PT5M",
+                "windowSize": "PT5M",
+                "criteria": {
+                  "odata.type": "Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria",
+                  "allOf": [
+                    {
+                      "name": "Metric1",
+                      "criterionType": "StaticThresholdCriterion",
+                      "skipMetricValidation": true,
+                      "metricNamespace": "Microsoft.Compute/virtualMachines",
+                      "metricName": "Percentage CPU",
+                      "operator": "GreaterThanOrEqual",
+                      "threshold": 90,
+                      "timeAggregation": "Maximum"
+                    }
+                  ]
+                },
+                "actions": "[if(empty(parameters('actionGroupId')), createArray(), createArray(createObject('actionGroupId', parameters('actionGroupId'), 'webHookProperties', createObject())))]"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "linuxvm-m3",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "targetResourceRegion": {
+            "value": "[parameters('targetRegion')]"
+          },
+          "actionGroupId": {
+            "value": "[parameters('actionGroupId')]"
+          },
+          "alertScopeId": {
+            "value": "[parameters('alertScopeId')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.38.33.27573",
+              "templateHash": "5408080052476456906"
+            }
+          },
+          "parameters": {
+            "targetResourceRegion": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string",
+              "defaultValue": "global"
+            },
+            "actionGroupId": {
+              "type": "string",
+              "defaultValue": ""
+            },
+            "alertScopeId": {
+              "type": "string",
+              "defaultValue": "[resourceGroup().id]"
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Insights/metricAlerts",
+              "apiVersion": "2018-03-01",
+              "name": "[LinuxVM]VM_Total_MEM_AVG_95",
+              "location": "[parameters('location')]",
+              "properties": {
+                "description": "Available Memory Percentage <= 5 (FATAL)",
+                "severity": 0,
+                "enabled": true,
+                "scopes": [
+                  "[parameters('alertScopeId')]"
+                ],
+                "targetResourceType": "Microsoft.Compute/virtualMachines",
+                "targetResourceRegion": "[parameters('targetResourceRegion')]",
+                "evaluationFrequency": "PT5M",
+                "windowSize": "PT5M",
+                "criteria": {
+                  "odata.type": "Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria",
+                  "allOf": [
+                    {
+                      "name": "Metric1",
+                      "criterionType": "StaticThresholdCriterion",
+                      "skipMetricValidation": true,
+                      "metricNamespace": "Microsoft.Compute/virtualMachines",
+                      "metricName": "Available Memory Bytes",
+                      "operator": "LessThanOrEqual",
+                      "threshold": 5,
+                      "timeAggregation": "Average"
+                    }
+                  ]
+                },
+                "actions": "[if(empty(parameters('actionGroupId')), createArray(), createArray(createObject('actionGroupId', parameters('actionGroupId'), 'webHookProperties', createObject())))]"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "linuxvm-m4",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "targetResourceRegion": {
+            "value": "[parameters('targetRegion')]"
+          },
+          "actionGroupId": {
+            "value": "[parameters('actionGroupId')]"
+          },
+          "alertScopeId": {
+            "value": "[parameters('alertScopeId')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.38.33.27573",
+              "templateHash": "15298859221383468490"
+            }
+          },
+          "parameters": {
+            "targetResourceRegion": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string",
+              "defaultValue": "global"
+            },
+            "actionGroupId": {
+              "type": "string",
+              "defaultValue": ""
+            },
+            "alertScopeId": {
+              "type": "string",
+              "defaultValue": "[resourceGroup().id]"
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Insights/metricAlerts",
+              "apiVersion": "2018-03-01",
+              "name": "[LinuxVM]VM_Total_MEM_AVG_90",
+              "location": "[parameters('location')]",
+              "properties": {
+                "description": "Available Memory Percentage <= 10 (CRITICAL)",
+                "severity": 1,
+                "enabled": true,
+                "scopes": [
+                  "[parameters('alertScopeId')]"
+                ],
+                "targetResourceType": "Microsoft.Compute/virtualMachines",
+                "targetResourceRegion": "[parameters('targetResourceRegion')]",
+                "evaluationFrequency": "PT5M",
+                "windowSize": "PT5M",
+                "criteria": {
+                  "odata.type": "Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria",
+                  "allOf": [
+                    {
+                      "name": "Metric1",
+                      "criterionType": "StaticThresholdCriterion",
+                      "skipMetricValidation": true,
+                      "metricNamespace": "Microsoft.Compute/virtualMachines",
+                      "metricName": "Available Memory Bytes",
+                      "operator": "LessThanOrEqual",
+                      "threshold": 10,
+                      "timeAggregation": "Average"
+                    }
+                  ]
+                },
+                "actions": "[if(empty(parameters('actionGroupId')), createArray(), createArray(createObject('actionGroupId', parameters('actionGroupId'), 'webHookProperties', createObject())))]"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "linuxvm-m7",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "targetResourceRegion": {
+            "value": "[parameters('targetRegion')]"
+          },
+          "actionGroupId": {
+            "value": "[parameters('actionGroupId')]"
+          },
+          "alertScopeId": {
+            "value": "[parameters('alertScopeId')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.38.33.27573",
+              "templateHash": "9773054425670696233"
+            }
+          },
+          "parameters": {
+            "targetResourceRegion": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string",
+              "defaultValue": "global"
+            },
+            "actionGroupId": {
+              "type": "string",
+              "defaultValue": ""
+            },
+            "alertScopeId": {
+              "type": "string",
+              "defaultValue": "[resourceGroup().id]"
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Insights/metricAlerts",
+              "apiVersion": "2018-03-01",
+              "name": "[LinuxVM]VM_Total_Availability",
+              "location": "[parameters('location')]",
+              "properties": {
+                "description": "VmAvailability < 1 (FATAL)",
+                "severity": 0,
+                "enabled": true,
+                "scopes": [
+                  "[parameters('alertScopeId')]"
+                ],
+                "targetResourceType": "Microsoft.Compute/virtualMachines",
+                "targetResourceRegion": "[parameters('targetResourceRegion')]",
+                "evaluationFrequency": "PT1M",
+                "windowSize": "PT1M",
+                "criteria": {
+                  "odata.type": "Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria",
+                  "allOf": [
+                    {
+                      "name": "Metric1",
+                      "criterionType": "StaticThresholdCriterion",
+                      "skipMetricValidation": true,
+                      "metricNamespace": "Microsoft.Compute/virtualMachines",
+                      "metricName": "VmAvailabilityMetric",
+                      "operator": "LessThan",
+                      "threshold": 1,
+                      "timeAggregation": "Average"
+                    }
+                  ]
+                },
+                "actions": "[if(empty(parameters('actionGroupId')), createArray(), createArray(createObject('actionGroupId', parameters('actionGroupId'), 'webHookProperties', createObject())))]"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "[variables('useLog')]",
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "linuxvm-l5",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "location": {
+            "value": "[parameters('targetRegion')]"
+          },
+          "workspaceId": {
+            "value": "[parameters('logAnalyticsWorkspaceId')]"
+          },
+          "actionGroupId": {
+            "value": "[parameters('actionGroupId')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.38.33.27573",
+              "templateHash": "5127634299381643206"
+            }
+          },
+          "parameters": {
+            "location": {
+              "type": "string",
+              "defaultValue": "koreacentral"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "actionGroupId": {
+              "type": "string",
+              "defaultValue": ""
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Insights/scheduledQueryRules",
+              "apiVersion": "2021-08-01",
+              "name": "[LinuxVM]VM_Total_Disk_Usage_95",
+              "location": "[parameters('location')]",
+              "properties": {
+                "displayName": "[LinuxVM]VM_Total_Disk_Usage_95",
+                "description": "UsedDisk > 95 (FATAL)",
+                "severity": 0,
+                "enabled": true,
+                "evaluationFrequency": "PT5M",
+                "windowSize": "PT5M",
+                "scopes": [
+                  "[parameters('workspaceId')]"
+                ],
+                "targetResourceTypes": [
+                  "Microsoft.OperationalInsights/workspaces"
+                ],
+                "criteria": {
+                  "allOf": [
+                    {
+                      "query": "            Perf\n| where ObjectName == \"Logical Disk\" and CounterName == \"% Used Space\"\n| where InstanceName !in (\"_Total\", \"HarddiskVolume1\")\n| summarize AggregatedValue = max(CounterValue) by Computer, InstanceName, bin(TimeGenerated, 5m)\n          ",
+                      "timeAggregation": "Maximum",
+                      "metricMeasureColumn": "AggregatedValue",
+                      "dimensions": [
+                        {
+                          "name": "Computer",
+                          "operator": "Include",
+                          "values": [
+                            "*"
+                          ]
+                        },
+                        {
+                          "name": "InstanceName",
+                          "operator": "Include",
+                          "values": [
+                            "*"
+                          ]
+                        }
+                      ],
+                      "operator": "GreaterThan",
+                      "threshold": 95,
+                      "failingPeriods": {
+                        "numberOfEvaluationPeriods": 1,
+                        "minFailingPeriodsToAlert": 1
+                      }
+                    }
+                  ]
+                },
+                "autoMitigate": false,
+                "actions": {
+                  "actionGroups": "[if(empty(parameters('actionGroupId')), createArray(), createArray(parameters('actionGroupId')))]"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "[variables('useLog')]",
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "linuxvm-l6",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "location": {
+            "value": "[parameters('targetRegion')]"
+          },
+          "workspaceId": {
+            "value": "[parameters('logAnalyticsWorkspaceId')]"
+          },
+          "actionGroupId": {
+            "value": "[parameters('actionGroupId')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.38.33.27573",
+              "templateHash": "7835583173873369621"
+            }
+          },
+          "parameters": {
+            "location": {
+              "type": "string",
+              "defaultValue": "koreacentral"
+            },
+            "workspaceId": {
+              "type": "string"
+            },
+            "actionGroupId": {
+              "type": "string",
+              "defaultValue": ""
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Insights/scheduledQueryRules",
+              "apiVersion": "2021-08-01",
+              "name": "[LinuxVM]VM_Total_Disk_Usage_90",
+              "location": "[parameters('location')]",
+              "properties": {
+                "displayName": "[LinuxVM]VM_Total_Disk_Usage_90",
+                "description": "UsedDisk > 90 (CRITICAL)",
+                "severity": 1,
+                "enabled": true,
+                "evaluationFrequency": "PT5M",
+                "windowSize": "PT5M",
+                "scopes": [
+                  "[parameters('workspaceId')]"
+                ],
+                "targetResourceTypes": [
+                  "Microsoft.OperationalInsights/workspaces"
+                ],
+                "criteria": {
+                  "allOf": [
+                    {
+                      "query": "            Perf\n| where ObjectName == \"Logical Disk\" and CounterName == \"% Used Space\"\n| where InstanceName !in (\"_Total\", \"HarddiskVolume1\")\n| summarize AggregatedValue = max(CounterValue) by Computer, InstanceName, bin(TimeGenerated, 5m)\n          ",
+                      "timeAggregation": "Maximum",
+                      "metricMeasureColumn": "AggregatedValue",
+                      "dimensions": [
+                        {
+                          "name": "Computer",
+                          "operator": "Include",
+                          "values": [
+                            "*"
+                          ]
+                        },
+                        {
+                          "name": "InstanceName",
+                          "operator": "Include",
+                          "values": [
+                            "*"
+                          ]
+                        }
+                      ],
+                      "operator": "GreaterThan",
+                      "threshold": 90,
+                      "failingPeriods": {
+                        "numberOfEvaluationPeriods": 1,
+                        "minFailingPeriodsToAlert": 1
+                      }
+                    }
+                  ]
+                },
+                "autoMitigate": false,
+                "actions": {
+                  "actionGroups": "[if(empty(parameters('actionGroupId')), createArray(), createArray(parameters('actionGroupId')))]"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "targetRegion": {
+      "value": "koreacentral"
+    },
+    "logAnalyticsWorkspaceId": {
+      "value": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RG_NAME>/providers/Microsoft.OperationalInsights/workspaces/<LAW_NAME>"
+    },
+    "actionGroupId": {
+      "value": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RG_NAME>/providers/Microsoft.Insights/actionGroups/<ACTION_GROUP_NAME>"
+    },
+    "aksClusterResourceId": {
+      "value": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RG_NAME>/providers/Microsoft.ContainerService/managedClusters/<AKS_NAME>"
+    },
+    "dbServerResourceId": {
+      "value": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RG_NAME>/providers/Microsoft.DBforMySQL/flexibleServers/<MYSQL_NAME>"
+    },
+    "redisCacheResourceId": {
+      "value": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RG_NAME>/providers/Microsoft.Cache/Redis/<REDIS_NAME>"
+    },
+    "appGatewayResourceId": {
+      "value": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RG_NAME>/providers/Microsoft.Network/applicationGateways/<APPGW_NAME>"
+    },
+    "firewallResourceId": {
+      "value": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RG_NAME>/providers/Microsoft.Network/azureFirewalls/<FIREWALL_NAME>"
+    },
+    "expressRouteResourceId": {
+      "value": ""
+    },
+    "deployLinuxVM": {
+      "value": true
+    },
+    "deployWindowsVM": {
+      "value": true
+    },
+    "deployVMSS": {
+      "value": true
+    },
+    "deployAKSNode": {
+      "value": true
+    },
+    "deployDB": {
+      "value": true
+    },
+    "deployRedis": {
+      "value": true
+    },
+    "deployAppGateway": {
+      "value": true
+    },
+    "deployFirewall": {
+      "value": true
+    },
+    "deployExpressRoute": {
+      "value": false
+    },
+    "vmMetricUseSubscriptionScope": {
+      "value": false
+    }
+  }
+}
